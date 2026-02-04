@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Servlet API (provided - есть в WildFly)
+    providedCompile 'javax.servlet:javax.servlet-api:4.0.1'
+    providedCompile 'javax.servlet.jsp:javax.servlet.jsp-api:2.3.3'
+
+    // CDI API (provided - есть в WildFly)
+    providedCompile 'javax.enterprise:cdi-api:2.0.SP1'
+    providedCompile 'javax.inject:javax.inject:1'
+
+    // JSTL для JSP
+    implementation 'javax.servlet:jstl:1.2'
+
+    // Тесты
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+war {
+    archiveFileName = 'lab2.war'
+}

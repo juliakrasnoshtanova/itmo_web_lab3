@@ -18,22 +18,22 @@ echo "Building WAR..."
 
 # Копируем в deployments
 echo "Deploying to WildFly..."
-cp build/libs/lab2.war "$DEPLOY_DIR/"
+cp build/libs/lab3.war "$DEPLOY_DIR/"
 
 # Ждём деплоя
 echo "Waiting for deployment..."
 sleep 3
 
 # Проверяем статус
-if [[ -f "$DEPLOY_DIR/lab2.war.deployed" ]]; then
-    echo "SUCCESS: lab2.war deployed"
-elif [[ -f "$DEPLOY_DIR/lab2.war.failed" ]]; then
+if [[ -f "$DEPLOY_DIR/lab3.war.deployed" ]]; then
+    echo "SUCCESS: lab3.war deployed"
+elif [[ -f "$DEPLOY_DIR/lab3.war.failed" ]]; then
     echo "ERROR: Deployment failed!"
-    cat "$DEPLOY_DIR/lab2.war.failed" 2>/dev/null || true
+    cat "$DEPLOY_DIR/lab3.war.failed" 2>/dev/null || true
     exit 1
 else
     echo "Deployment in progress... check $DEPLOY_DIR for status"
 fi
 
 echo ""
-echo "Application URL: http://localhost:\${HTTP_PORT:-16350}/lab2/"
+echo "Application URL: http://127.0.0.1:\${HTTP_PORT:-16350}/lab3/"

@@ -6,6 +6,7 @@ WILDFLY_HOME="${WILDFLY_HOME:-$HOME/wildfly}"
 
 # Portbase - все порты считаются от него
 PORTBASE="${PORTBASE:-16350}"
+BIND_ADDR="${BIND_ADDR:-127.0.0.1}"
 
 # Порты на основе portbase
 HTTP_PORT="$PORTBASE"
@@ -24,11 +25,12 @@ fi
 echo "Starting WildFly..."
 echo "  WILDFLY_HOME: $WILDFLY_HOME"
 echo "  PORTBASE: $PORTBASE"
+echo "  BIND_ADDR: $BIND_ADDR"
 echo "  HTTP: $HTTP_PORT, HTTPS: $HTTPS_PORT, MGMT: $MGMT_HTTP_PORT"
 
 # Запуск с кастомными портами
 nohup "$WILDFLY_HOME/bin/standalone.sh" \
-    -b 0.0.0.0 \
+    -b "$BIND_ADDR" \
     -Djboss.http.port="$HTTP_PORT" \
     -Djboss.https.port="$HTTPS_PORT" \
     -Djboss.management.http.port="$MGMT_HTTP_PORT" \
@@ -39,4 +41,4 @@ nohup "$WILDFLY_HOME/bin/standalone.sh" \
 echo $! > "$HOME/wildfly.pid"
 echo "WildFly started (PID: $(cat "$HOME/wildfly.pid"))"
 echo "Log: $HOME/wildfly.log"
-echo "URL: http://localhost:$HTTP_PORT/"
+echo "URL: http://127.0.0.1:$HTTP_PORT/"

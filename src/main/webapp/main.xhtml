@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:pt="http://xmlns.jcp.org/jsf/passthrough">
+<h:head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Веб 3 - Основная страница</title>
+    <link href="styles-main.css" rel="stylesheet"/>
+</h:head>
+<h:body>
+    <div class="page-wrapper">
+        <header class="page-header">
+            <div>
+                <h1>#{appConfigBean.studentName}</h1>
+                <h3>Группа #{appConfigBean.groupNumber}</h3>
+                <h3>Вариант #{appConfigBean.variantNumber}</h3>
+            </div>
+        </header>
+
+        <h:form id="mainForm" styleClass="main-form">
+            <main>
+                <div class="top-row">
+                    <div class="form-column">
+                        <fieldset>
+                            <legend>Введите X:</legend>
+                            <p:inputText id="xInput"
+                                         styleClass="text-input"
+                                         value="#{pointSessionBean.inputX}"
+                                         pt:inputmode="decimal"
+                                         pt:placeholder="число от -5 до 5"
+                                         autocomplete="off"/>
+                        </fieldset>
+
+                        <h:outputLabel for="ySlider" value="Выберите Y (слайдер):" styleClass="y-label"/>
+                        <div class="y-block">
+                            <h:panelGroup id="yDisplay" layout="block" styleClass="text-input y-display">
+                                <h:outputText value="#{pointSessionBean.inputY}"/>
+                            </h:panelGroup>
+                            <h:inputHidden id="yInput" value="#{pointSessionBean.inputY}"/>
+                            <p:slider for="yInput"
+                                      id="ySlider"
+                                      minValue="#{appConfigBean.minY}"
+                                      maxValue="#{appConfigBean.maxY}"
+                                      step="0.1"/>
+                        </div>
+
+                        <fieldset>
+                            <legend>Выберите R:</legend>
+                            <p:selectOneRadio id="rInput"
+                                              value="#{pointSessionBean.inputR}"
+                                              styleClass="r-radio"
+                                              layout="lineDirection">
+                                <f:selectItems value="#{pointSessionBean.availableRValues}"/>
+                            </p:selectOneRadio>
+                        </fieldset>
+
+                        <p:commandButton id="submitBtn"
+                                         value="Отправить"
+                                         styleClass="submit-btn"
+                                         action="#{pointSessionBean.submitFromForm}"
+                                         process="@this mainForm:xInput mainForm:yInput mainForm:rInput"
+                                         update="mainForm:yInput mainForm:yDisplay mainForm:ySlider mainForm:resultsBlock mainForm:graphPointsJson mainForm:messages"
+                                         onstart="return Task3UI.validateForm();"
+                                         oncomplete="Task3UI.afterAjaxUpdate();"/>
+
+                        <p id="formError"></p>
+                        <h:messages id="messages" globalOnly="true" styleClass="messages" showSummary="false" showDetail="true"/>
+
+                        <h:inputHidden id="canvasX" value="#{pointSessionBean.canvasInputX}"/>
+                        <h:inputHidden id="canvasY" value="#{pointSessionBean.canvasInputY}"/>
+                        <h:inputHidden id="graphPointsJson" value="#{pointSessionBean.graphPointsJson}"/>
+
+                        <p:remoteCommand id="canvasSubmit"
+                                         name="submitCanvasPoint"
+                                         action="#{pointSessionBean.submitFromCanvas}"
+                                         process="@this mainForm:canvasX mainForm:canvasY mainForm:rInput"
+                                         update="mainForm:yInput mainForm:yDisplay mainForm:ySlider mainForm:resultsBlock mainForm:graphPointsJson mainForm:messages"
+                                         oncomplete="Task3UI.afterAjaxUpdate();"/>
+                    </div>
+
+                    <div class="canvas-wrapper">
+                        <canvas id="plotCanvas" width="520" height="520"></canvas>
+                    </div>
+                </div>
+
+                <section>
+                    <h2>История</h2>
+                    <h:panelGroup id="resultsBlock" layout="block">
+                        <table id="results">
+                            <thead>
+                            <tr>
+                                <th>№</th>
+                                <th>Время</th>
+                                <th>X</th>
+                                <th>Y</th>
+                                <th>R</th>
+                                <th>Попадание</th>
+                                <th>Время, мс</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <ui:repeat value="#{pointSessionBean.results}" var="row" varStatus="status">
+                                <tr>
+                                    <td>#{status.index + 1}</td>
+                                    <td>#{row.createdAtDisplay}</td>
+                                    <td>#{row.displayX}</td>
+                                    <td>#{row.displayY}</td>
+                                    <td>#{row.displayR}</td>
+                                    <td>
+                                        <h:outputText value="#{row.hit ? '✓' : '✗'}"
+                                                      styleClass="#{row.hit ? 'hit-yes' : 'hit-no'}"/>
+                                    </td>
+                                    <td>#{row.elapsedMsDisplay}</td>
+                                </tr>
+                            </ui:repeat>
+                            </tbody>
+                        </table>
+                    </h:panelGroup>
+                </section>
+
+                <div class="back-link-wrap">
+                    <h:commandLink value="Вернуться на стартовую страницу"
+                                   action="#{navigationBean.goToStart}"
+                                   styleClass="back-link"/>
+                </div>
+            </main>
+        </h:form>
+    </div>
+
+    <script>
+        window.task3Config = {
+            xMin: #{appConfigBean.minX},
+            xMax: #{appConfigBean.maxX},
+            yMin: #{appConfigBean.minY},
+            yMax: #{appConfigBean.maxY},
+            rMin: 1,
+            rMax: 3
+        };
+    </script>
+    <script src="#{request.contextPath}/js/task3-main.js?v=20260208e"></script>
+</h:body>
+</html>

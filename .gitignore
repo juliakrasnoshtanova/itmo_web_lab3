@@ -1,0 +1,12 @@
+# Gradle build and caches
+.gradle/
+build/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Misc local noise
+.DS_Store
+out/
+bin/main/

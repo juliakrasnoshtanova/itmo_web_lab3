@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+<h:head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Веб 3 - Старт</title>
+    <link href="styles-start.css" rel="stylesheet"/>
+</h:head>
+<h:body>
+    <div class="page-wrapper">
+        <header class="page-header">
+            <div>
+                <h1>#{appConfigBean.studentName}</h1>
+                <h3>Группа #{appConfigBean.groupNumber}</h3>
+                <h3>Вариант #{appConfigBean.variantNumber}</h3>
+            </div>
+        </header>
+
+        <main>
+            <section>
+                <div class="start-card">
+                    <p class="clock-title">Текущие дата и время</p>
+                    <p id="clockValue" class="clock-value"></p>
+                    <div class="clock-hint">Обновление каждые 8 секунд</div>
+
+                    <div class="start-actions">
+                        <h:form>
+                            <h:commandLink value="Перейти к основной странице"
+                                           action="#{navigationBean.goToMain}"
+                                           styleClass="start-link-btn"/>
+                        </h:form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            const clockEl = document.getElementById('clockValue');
+            const format = () => new Date().toLocaleString('ru-RU', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+
+            const renderClock = () => {
+                clockEl.textContent = format();
+            };
+
+            renderClock();
+            setInterval(renderClock, 8000);
+        })();
+    </script>
+</h:body>
+</html>

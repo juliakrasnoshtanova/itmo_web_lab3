@@ -1,0 +1,18 @@
+# Run while WildFly is up.
+# Idempotent datasource setup for TASK3.
+
+if (outcome != success) of /subsystem=datasources/data-source=Lab3DS:read-resource
+    data-source add \
+        --name=Lab3DS \
+        --jndi-name=java:jboss/datasources/Lab3DS \
+        --driver-name=h2 \
+        --connection-url=jdbc:h2:file:${jboss.server.data.dir}/lab3db;AUTO_SERVER=TRUE;DB_CLOSE_DELAY=-1 \
+        --user-name=sa \
+        --password=sa \
+        --use-ccm=false \
+        --min-pool-size=2 \
+        --max-pool-size=20 \
+        --enabled=true
+end-if
+
+/subsystem=datasources/data-source=Lab3DS:test-connection-in-pool

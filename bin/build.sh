@@ -4,4 +4,4 @@ cd "$(dirname "$0")/.."
 
 ./gradlew war
 
-echo "Built: build/libs/lab2.war"
+echo "Built: build/libs/lab3.war"

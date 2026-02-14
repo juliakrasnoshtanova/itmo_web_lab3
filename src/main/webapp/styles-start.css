@@ -1,0 +1,99 @@
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #fff;
+    color: #1f1f1f;
+}
+
+.page-wrapper {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 16px 32px;
+}
+
+header.page-header {
+    text-align: center;
+    padding: 24px 0 16px;
+    font-family: cursive;
+    font-size: 22px;
+    color: #2c3e50;
+}
+
+header.page-header h1,
+header.page-header h3 {
+    margin: 6px 0;
+}
+
+header.page-header::after {
+    content: "";
+    display: block;
+    width: 60%;
+    height: 2px;
+    margin: 16px auto 0;
+    background: linear-gradient(90deg, transparent 0, #2c7aff 35%, #2c7aff 65%, transparent 100%);
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+section {
+    margin-top: 8px;
+    width: 100%;
+}
+
+.start-card {
+    margin: 0 auto;
+    max-width: 520px;
+    border: 1px solid #dcdcdc;
+    border-radius: 6px;
+    padding: 12px 16px;
+    background: #fff;
+    text-align: center;
+}
+
+.clock-title {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.clock-value {
+    margin: 0;
+    font-size: 26px;
+    letter-spacing: 0.4px;
+    color: #1f1f1f;
+    font-variant-numeric: tabular-nums;
+}
+
+.clock-hint {
+    margin-top: 10px;
+    color: #666;
+    font-size: 13px;
+}
+
+.start-actions {
+    margin-top: 22px;
+}
+
+.start-link-btn {
+    display: inline-block;
+    font-size: 16px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: 1px solid #2c7aff;
+    background: #2c7aff;
+    color: #fff;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+@media (hover: hover) {
+    .start-link-btn:hover {
+        background: #1f6ae0;
+    }
+}

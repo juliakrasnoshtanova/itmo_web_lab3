@@ -16,26 +16,14 @@ repositories {
 }
 
 dependencies {
-    // Servlet API (provided - есть в WildFly)
-    providedCompile 'javax.servlet:javax.servlet-api:4.0.1'
-    providedCompile 'javax.servlet.jsp:javax.servlet.jsp-api:2.3.3'
 
-    // CDI API (provided - есть в WildFly)
-    providedCompile 'javax.enterprise:cdi-api:2.0.SP1'
-    providedCompile 'javax.inject:javax.inject:1'
+    compileOnly 'javax:javaee-web-api:8.0.1'
 
-    // JSTL для JSP
-    implementation 'javax.servlet:jstl:1.2'
-
-    // Тесты
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
+    implementation 'org.primefaces:primefaces:8.0'
 }
 
-test {
-    useJUnitPlatform()
-}
+
 
 war {
-    archiveFileName = 'lab2.war'
+    archiveFileName = 'lab3.war'
 }

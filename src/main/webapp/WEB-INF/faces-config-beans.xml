@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<faces-config xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+                                  http://xmlns.jcp.org/xml/ns/javaee/web-facesconfig_2_3.xsd"
+              version="2.3">
+
+    <managed-bean>
+        <managed-bean-name>appConfigBean</managed-bean-name>
+        <managed-bean-class>org.example.config.AppConfigBean</managed-bean-class>
+        <managed-bean-scope>application</managed-bean-scope>
+
+        <managed-property>
+            <property-name>studentName</property-name>
+            <value>Красноштанова Юлия Николаевна</value>
+        </managed-property>
+        <managed-property>
+            <property-name>groupNumber</property-name>
+            <value>P3216</value>
+        </managed-property>
+        <managed-property>
+            <property-name>variantNumber</property-name>
+            <value>466344</value>
+        </managed-property>
+        <managed-property>
+            <property-name>minX</property-name>
+            <value>-5</value>
+        </managed-property>
+        <managed-property>
+            <property-name>maxX</property-name>
+            <value>5</value>
+        </managed-property>
+        <managed-property>
+            <property-name>minY</property-name>
+            <value>-5</value>
+        </managed-property>
+        <managed-property>
+            <property-name>maxY</property-name>
+            <value>5</value>
+        </managed-property>
+        <managed-property>
+            <property-name>allowedRValueStrings</property-name>
+            <list-entries>
+                <value-class>java.lang.String</value-class>
+                <value>1</value>
+                <value>1.5</value>
+                <value>2</value>
+                <value>2.5</value>
+                <value>3</value>
+            </list-entries>
+        </managed-property>
+    </managed-bean>
+
+    <managed-bean>
+        <managed-bean-name>pointInputValidatorBean</managed-bean-name>
+        <managed-bean-class>org.example.jsf.PointInputValidatorBean</managed-bean-class>
+        <managed-bean-scope>application</managed-bean-scope>
+        <managed-property>
+            <property-name>appConfig</property-name>
+            <value>#{appConfigBean}</value>
+        </managed-property>
+    </managed-bean>
+
+    <managed-bean>
+        <managed-bean-name>pointSessionBean</managed-bean-name>
+        <managed-bean-class>org.example.jsf.PointSessionBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+        <managed-property>
+            <property-name>inputValidator</property-name>
+            <value>#{pointInputValidatorBean}</value>
+        </managed-property>
+    </managed-bean>
+
+    <managed-bean>
+        <managed-bean-name>navigationBean</managed-bean-name>
+        <managed-bean-class>org.example.jsf.NavigationBean</managed-bean-class>
+        <managed-bean-scope>request</managed-bean-scope>
+    </managed-bean>
+</faces-config>
